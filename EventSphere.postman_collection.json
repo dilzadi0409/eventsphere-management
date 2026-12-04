@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "EventSphere Management API",
+    "description": "Complete Postman collection for EventSphere Expo & Trade Show Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "expoId", "value": "" },
+    { "key": "boothId", "value": "" },
+    { "key": "sessionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"attendee\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@eventsphere.com\",\n  \"password\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": { "mode": "raw", "raw": "{ \"email\": \"attendee1@example.com\" }" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expos (Public)",
+      "item": [
+        {
+          "name": "List Expos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/expos?page=1&limit=10" }
+        },
+        {
+          "name": "Get Expo Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/expos/{{expoId}}" }
+        },
+        {
+          "name": "Get Expo Booths",
+          "request": { "method": "GET", "url": "{{baseUrl}}/expos/{{expoId}}/booths" }
+        },
+        {
+          "name": "Get Expo Sessions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/expos/{{expoId}}/sessions" }
+        },
+        {
+          "name": "Get Expo Exhibitors",
+          "request": { "method": "GET", "url": "{{baseUrl}}/expos/{{expoId}}/exhibitors" }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Create Expo",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/admin/expos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"AI Summit 2026\",\n  \"description\": \"Annual AI trade show\",\n  \"theme\": \"Applied AI\",\n  \"location\": \"Austin Convention Center\",\n  \"startDate\": \"2026-12-15\",\n  \"endDate\": \"2026-12-17\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Generate Booth Grid",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/admin/expos/{{expoId}}/booths/generate",
+            "body": { "mode": "raw", "raw": "{ \"rows\": 3, \"cols\": 4, \"basePrice\": 800 }" }
+          }
+        },
+        {
+          "name": "List Exhibitor Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/applications"
+          }
+        },
+        {
+          "name": "Create Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/admin/expos/{{expoId}}/sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Keynote\",\n  \"topic\": \"AI\",\n  \"speaker\": { \"name\": \"Dr. Lin\" },\n  \"location\": \"Main Hall\",\n  \"startTime\": \"2026-12-15T10:00:00.000Z\",\n  \"endTime\": \"2026-12-15T11:00:00.000Z\",\n  \"capacity\": 200\n}"
+            }
+          }
+        },
+        {
+          "name": "Analytics Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/analytics/overview"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exhibitor",
+      "item": [
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/exhibitor/applications"
+          }
+        },
+        {
+          "name": "Reserve Booth",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/exhibitor/expos/{{expoId}}/booths/{{boothId}}/reserve"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendee",
+      "item": [
+        {
+          "name": "Search Exhibitors",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendee/exhibitors?keyword=Robotics" }
+        },
+        {
+          "name": "Register for Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/attendee/sessions/{{sessionId}}/register"
+          }
+        },
+        {
+          "name": "Bookmark Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/attendee/sessions/{{sessionId}}/bookmark"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages & Feedback",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/messages",
+            "body": { "mode": "raw", "raw": "{ \"receiverId\": \"\", \"subject\": \"Hello\", \"content\": \"Question about booth\" }" }
+          }
+        },
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/feedback",
+            "body": { "mode": "raw", "raw": "{ \"category\": \"suggestion\", \"subject\": \"Great UI\", \"message\": \"Works smoothly!\", \"rating\": 5 }" }
+          }
+        }
+      ]
+    }
+  ]
+}
